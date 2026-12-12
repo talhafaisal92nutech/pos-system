@@ -2,7 +2,11 @@
 
 A desktop point-of-sale app in Python/Tkinter for a small shop ("Future Technologies"). No extra packages needed — Tkinter ships with Python.
 
-## Run it
+## Live in the browser
+
+**https://talhafaisal92nutech.github.io/pos-system/** — the same till as a web app (`index.html`, `css/`, `js/`). Products, stock and bills are saved in the browser on your device.
+
+## Run the desktop version
 
 ```
 python pos_app.py

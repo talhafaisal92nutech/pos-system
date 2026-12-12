@@ -1,0 +1,134 @@
+/* POS System — shop counter look, same colours as the desktop app. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 20px;
+  background: #243342;
+  border-bottom: 3px solid #27ae60;
+}
+.topbar h1 { margin: 0; font-size: 22px; font-weight: 700; }
+.topbar .icon { width: 24px; height: 24px; vertical-align: -4px; color: #27ae60; }
+.subtitle { font-size: 14px; font-weight: 400; color: #bdc3c7; }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.mode-badge {
+  background: #f1c40f; color: #243342; font-weight: 700;
+  padding: 3px 12px; border-radius: 999px; font-size: 13px; letter-spacing: 1px;
+}
+.clock { color: #bdc3c7; font-size: 14px; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 16px; }
+
+.panel {
+  background: #34495e;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.entry-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+}
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.grow { flex: 1 1 220px; }
+.field.small { width: 90px; }
+.field label { font-size: 13px; color: #bdc3c7; }
+.field input, .total-line input {
+  padding: 9px 10px;
+  border: 1px solid #5d6d7e;
+  border-radius: 6px;
+  background: #ecf0f1;
+  color: #243342;
+  font-size: 15px;
+}
+.product-line { display: flex; gap: 18px; align-items: baseline; padding: 8px 0; flex-wrap: wrap; }
+.product-name { font-size: 18px; font-weight: 700; color: #5dade2; }
+.product-meta { color: #bdc3c7; font-size: 14px; }
+.product-meta strong { color: #ecf0f1; }
+
+.btn {
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.12); }
+.btn kbd {
+  font-family: inherit; font-size: 11px; font-weight: 400;
+  background: rgba(255,255,255,.22); border-radius: 4px; padding: 1px 5px;
+}
+.btn-green { background: #27ae60; }
+.btn-blue { background: #3498db; }
+.btn-teal { background: #16a085; }
+.btn-grey { background: #7f8c8d; }
+.btn-dark { background: #243342; }
+.btn-red { background: #c0392b; }
+
+.cart-panel { padding: 6px 10px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #46586a; }
+th { color: #bdc3c7; font-size: 13px; text-transform: uppercase; letter-spacing: .4px; }
+td.num, th.num { text-align: right; }
+tr.return-row td { color: #f5b7b1; }
+.row-btn {
+  border: 1px solid #5d6d7e; background: transparent; color: #ecf0f1;
+  border-radius: 5px; padding: 3px 9px; cursor: pointer; font-size: 13px;
+}
+.row-btn:hover { background: #46586a; }
+.empty { color: #95a5a6; text-align: center; padding: 18px 0; margin: 0; }
+
+.bottom-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.totals-panel { flex: 1 1 340px; }
+.actions-panel {
+  flex: 2 1 420px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  align-content: start;
+}
+.total-line {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 0; font-size: 16px;
+}
+.total-line strong { font-size: 20px; }
+.total-line.grand { border-top: 1px solid #46586a; margin-top: 6px; padding-top: 12px; }
+.total-line.grand strong { font-size: 28px; }
+.total-line input { width: 130px; text-align: center; font-size: 18px; font-weight: 700; }
+.green { color: #2ecc71; }
+.red { color: #e74c3c; }
+
+.note { color: #95a5a6; font-size: 13px; text-align: center; }
+
+/* Receipt: hidden on screen, the only thing that prints. */
+.receipt {
+  font-family: "Courier New", monospace;
+  white-space: pre-wrap;
+  color: #000;
+  background: #fff;
+  max-width: 340px;
+  margin: 20px auto;
+  padding: 18px;
+  font-size: 14px;
+}
+@media print {
+  body { background: #fff; }
+  .topbar, main { display: none; }
+  .receipt { display: block !important; margin: 0; }
+}

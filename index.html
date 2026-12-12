@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POS System — Future Technologies</title>
+<meta name="description" content="A point-of-sale app for a small shop: billing, stock, returns, wholesale prices, hold bills and receipts. Runs in the browser, data stays on your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2327ae60' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16l-1.5 12h-13z'/%3E%3Cpath d='M8 10V6a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.5 12h-13z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+    Future Technologies <span class="subtitle">POS Sales &amp; Inventory</span>
+  </h1>
+  <div class="topbar-right">
+    <span id="modeBadge" class="mode-badge">RETAIL</span>
+    <span id="clock" class="clock"></span>
+  </div>
+</header>
+
+<main>
+  <section class="panel entry-panel">
+    <div class="field">
+      <label for="customer">Customer name</label>
+      <input id="customer" type="text" placeholder="Guest" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="code">Product code</label>
+      <input id="code" type="text" placeholder="Scan or type code, Enter to find" autocomplete="off">
+    </div>
+    <div class="field grow">
+      <label>Product</label>
+      <div class="product-line">
+        <span id="productName" class="product-name">—</span>
+        <span class="product-meta">Stock <strong id="productStock">0</strong></span>
+        <span class="product-meta">Price <strong id="productPrice">0.00</strong></span>
+      </div>
+    </div>
+    <div class="field small">
+      <label for="qty">Qty</label>
+      <input id="qty" type="number" value="1" min="0" step="any">
+    </div>
+    <button id="addBtn" class="btn btn-green">Add item <kbd>F3</kbd></button>
+    <button id="returnBtn" class="btn btn-grey">Return item</button>
+  </section>
+
+  <section class="panel cart-panel">
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>#</th><th>Code</th><th>Product</th><th>Qty</th><th>Price</th>
+          <th>Amount</th><th>Discount</th><th>Net</th><th>Type</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="cartBody"></tbody>
+    </table>
+    <p id="emptyCart" class="empty">Cart is empty. Type a product code above, or search by name with F1.</p>
+  </section>
+
+  <section class="bottom-row">
+    <div class="panel totals-panel">
+      <div class="total-line"><span>Total items</span><strong id="totalItems">0</strong></div>
+      <div class="total-line"><span>Total qty</span><strong id="totalQty">0</strong></div>
+      <div class="total-line"><span>Discount</span><strong id="totalDiscount" class="green">-0.00</strong></div>
+      <div class="total-line grand"><span>Amount</span><strong id="totalAmount" class="green">0.00</strong></div>
+      <div class="total-line">
+        <label for="paid">Paid by customer</label>
+        <input id="paid" type="number" value="0" min="0" step="any">
+      </div>
+      <div class="total-line"><span>Change</span><strong id="change" class="red">0.00</strong></div>
+    </div>
+
+    <div class="panel actions-panel">
+      <button class="btn btn-blue" id="printBtn">Print receipt</button>
+      <button class="btn btn-teal" id="wholesaleBtn">Wholesale prices</button>
+      <button class="btn btn-green" id="cashBtn">Cash (exact)</button>
+      <button class="btn btn-teal" id="saveBtn">Save to account</button>
+      <button class="btn btn-dark" id="searchBtn">Search item <kbd>F1</kbd></button>
+      <button class="btn btn-grey" id="holdBtn">Hold bill <kbd>F11</kbd></button>
+      <button class="btn btn-grey" id="retrieveBtn">Retrieve <kbd>F12</kbd></button>
+      <button class="btn btn-red" id="cancelBtn">Cancel bill <kbd>F2</kbd></button>
+      <button class="btn btn-blue" id="addProductBtn">Add product</button>
+      <button class="btn btn-teal" id="reportBtn">Stock / report</button>
+    </div>
+  </section>
+
+  <p class="note">Everything is saved in this browser on this device — products, stock and bills stay here, nothing is sent anywhere. The desktop version in Python is in the same repository.</p>
+</main>
+
+<div id="receipt" class="receipt" hidden></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
